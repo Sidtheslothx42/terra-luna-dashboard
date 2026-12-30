@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terra LUNA Dashboard · phoenix-1</title>
+  <meta name="description" content="Visual dashboard for LUNA on Terra (phoenix-1): price, supply, bonded set, staking APR, inflation, validators, IBC and chain parameters." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="assets/favicon.svg?v=17dfea6ae1" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=17dfea6ae1" />
+  <link rel="stylesheet" href="css/deepstate.css?v=17dfea6ae1" />
+  <link rel="stylesheet" href="css/luna.css?v=17dfea6ae1" />
+  <script src="js/embed.js?v=17dfea6ae1"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#overview">
+        <img class="brand-oct" src="assets/octopus.svg" alt="" width="50" height="44" />
+        <span class="brand-text"><b>Terra LUNA</b><small>DeepState · phoenix-1</small></span>
+      </a>
+      <span class="chain-pill"><i class="dot luna"></i>LUNA · Terra 2.0</span>
+      <div class="top-status" id="topStatus"><span class="live-dot"></span><span id="topStatusText">Loading…</span></div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Sections">
+    <div class="wrap tabbar-inner" id="tabbarInner">
+      <a href="#overview" data-tab="overview">Overview</a>
+      <a href="#validators" data-tab="validators">Bonded set</a>
+      <a href="#supply" data-tab="supply">Supply</a>
+      <a href="#network" data-tab="network">Network</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <div id="banner" class="banner" hidden></div>
+    <section class="tab" id="tab-overview" data-tab="overview"><div class="loading">Loading live chain data…</div></section>
+    <section class="tab" id="tab-validators" data-tab="validators" hidden></section>
+    <section class="tab" id="tab-supply" data-tab="supply" hidden></section>
+    <section class="tab" id="tab-network" data-tab="network" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div id="footerSources"></div>
+      <div id="footerUpdated"></div>
+      <div class="muted">Read-only · no wallet · times in UTC · community dashboard, not affiliated with the Terra teams</div>
+    </div>
+  </footer>
+
+  <div class="tip" id="tip" hidden></div>
+
+  <script src="config.js?v=17dfea6ae1"></script>
+  <script src="js/lcd.js?v=17dfea6ae1"></script>
+  <script src="js/format.js?v=17dfea6ae1"></script>
+  <script src="js/charts.js?v=17dfea6ae1"></script>
+  <script src="js/pricechart.js?v=17dfea6ae1"></script>
+  <script src="js/app.js?v=17dfea6ae1"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+name: Update LUNA snapshots
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "js/**"
+      - "css/**"
+      - "config.js"
+      - "index.html"
+      - ".github/workflows/snapshot.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Build data/snapshot.json, data/history.json and data/validators-history.json
+        run: node scripts/build-snapshot.mjs
+      - name: Stamp automatic cache-bust version
+        run: node scripts/stamp-version.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ index.html
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update LUNA chain snapshots"
+            git pull --rebase origin main
+            git push
+          fi

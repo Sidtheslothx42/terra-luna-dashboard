@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Embed harness</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+    .host-nav { height: 56px; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: #1b1f2a; border-bottom: 1px solid #333; box-sizing: border-box; }
+    .host-nav b { font-size: 15px; }
+    .host-nav span { color: #aab; font-size: 14px; }
+    iframe { display: block; width: 100%; height: calc(100% - 56px); border: 0; background: #050505; }
+  </style>
+</head>
+<body>
+  <div class="host-nav"><b>LUNA / LUNC</b><span>DeepState</span><span>Host nav</span></div>
+  <iframe id="frame" title="DEEPSTATE dashboard" allow="clipboard-write"></iframe>
+  <script>
+    const src = new URLSearchParams(location.search).get("src") || "../index.html";
+    const hash = location.hash || "";
+    document.getElementById("frame").src = src + hash;
+  </script>
+</body>
+</html>
