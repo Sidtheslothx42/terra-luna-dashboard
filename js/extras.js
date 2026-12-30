@@ -471,7 +471,7 @@
       const max = Math.max(...t.spends.map((x) => x.luna));
       return '<div class="spend"><a class="pid" href="' + CFG.governanceUrl.replace("#overview/luna", "#proposal/luna/" + s.id) + '">#' + s.id + '</a><span class="spend-title" title="' + esc(s.title) + '">' + esc(s.title) + '</span><span class="spend-bar"><i style="width:' + (max ? s.luna / max * 100 : 0).toFixed(1) + '%"></i></span><b>' + lunaAmt(s.luna) + '</b><span class="muted small">' + F.utc(s.end, { dateOnly: true }) + "</span></div>";
     }).join("") + "</div>" : '<div class="empty small">No passed spend proposals found.</div>', '<a href="' + CFG.governanceUrl + '">Governance tracker ↗</a>');
-    el.innerHTML = kpis + '<div class="grid-2">' + tm + table + '</div><div class="grid-2">' + trend + spends + "</div>";
+    el.innerHTML = kpis + tm + table + '<div class="grid-2">' + trend + spends + "</div>";
   }
 
   // ================= DeFi & activity =================
