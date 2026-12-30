@@ -603,7 +603,8 @@
       ctx.fillStyle = "#c1121f"; ctx.fillRect(x, y + 18, 4, 150);
       ctx.fillStyle = "#8f95a1"; ctx.font = "600 18px Inter, system-ui, sans-serif";
       ctx.fillText(t[0], x + 24, y + 44);
-      ctx.fillStyle = t[2]; ctx.font = "700 50px Inter, system-ui, sans-serif";
+      ctx.fillStyle = t[2]; let fs2 = 50; ctx.font = "700 " + fs2 + "px Inter, system-ui, sans-serif";
+      while (ctx.measureText(String(t[1])).width > 305 && fs2 > 28) { fs2 -= 2; ctx.font = "700 " + fs2 + "px Inter, system-ui, sans-serif"; }
       let txt = String(t[1]);
       while (ctx.measureText(txt).width > 305 && txt.length > 3) txt = txt.slice(0, -2) + "…";
       ctx.fillText(txt, x + 24, y + 112);
