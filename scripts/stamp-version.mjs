@@ -4,7 +4,7 @@
 import fs from "fs";
 import crypto from "crypto";
 const root = new URL("../", import.meta.url);
-const files = ["css/styles.css", "css/deepstate.css", "config.js", ...fs.readdirSync(new URL("js/", root)).filter((f) => f.endsWith(".js")).sort().map((f) => "js/" + f)];
+const files = ["css/styles.css", "css/deepstate.css", "css/luna.css", "css/extras.css", "config.js", ...fs.readdirSync(new URL("js/", root)).filter((f) => f.endsWith(".js")).sort().map((f) => "js/" + f)];
 const h = crypto.createHash("sha1");
 for (const f of files) h.update(f + "\0" + fs.readFileSync(new URL(f, root), "utf8").replace(/\?v=[A-Za-z0-9._-]+/g, "?v="));
 const version = h.digest("hex").slice(0, 10);

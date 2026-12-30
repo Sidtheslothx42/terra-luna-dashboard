@@ -318,7 +318,7 @@
     }
     const signals = '<div class="signals">' + sig.map((x) => '<div class="signal ' + x.tone + '"><span class="k">' + x.k + '</span><b>' + x.v + '</b><small>' + x.s + "</small></div>").join("") + "</div>";
 
-    el.innerHTML = hero + signals + '<div class="grid-2 price-supply">' + priceCard + supplyCard + "</div>" + setCard + trend;
+    el.innerHTML = hero + signals + '<div class="grid-2 price-supply">' + priceCard + supplyCard + "</div>" + setCard + trend + '<div id="overviewExtras" class="extras-stack"></div>';
     mountPriceChart();
   }
 
@@ -645,6 +645,7 @@
     renderSupply(m);
     renderNetwork(m);
     showTab(S.tab);
+    document.dispatchEvent(new Event("luna-rendered"));
     bindTrend();
     tipify();
   }
@@ -658,7 +659,7 @@
   }
 
   function showTab(tab) {
-    if (!["overview", "validators", "supply", "network"].includes(tab)) tab = "overview";
+    if (!["overview", "validators", "supply", "flows", "helper", "defi", "treasury", "moves", "network"].includes(tab)) tab = "overview";
     S.tab = tab;
     $$(".tab").forEach((s) => { s.hidden = s.dataset.tab !== tab; });
     $$(".tabbar a[data-tab]").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));

@@ -31,6 +31,19 @@ jobs:
           node-version: 24
       - name: Build data/snapshot.json, data/history.json and data/validators-history.json
         run: node scripts/build-snapshot.mjs
+      - name: Build unbonding wave, redelegations and validator state
+        run: node scripts/build-flows.mjs
+      - name: Build treasury, DeFi and chain activity
+        run: node scripts/build-defi.mjs
+      - name: Install Playwright for the daily card
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Render daily share card
+        run: |
+          python3 -m http.server 8867 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          sleep 2
+          node scripts/render-card.mjs http://127.0.0.1:8867/
       - name: Stamp automatic cache-bust version
         run: node scripts/stamp-version.mjs
       - name: Commit if changed
