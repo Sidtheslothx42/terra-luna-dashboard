@@ -202,7 +202,7 @@
     const feed = card("Recent redelegations", redelFeed(reList, 50), reList.length + " in " + w);
     const unfeed = card("Recent undelegations", f.undelegations.length ? '<div class="tbl-wrap feed"><table class="vtable"><thead><tr><th>Time (UTC)</th><th>Validator</th><th class="n">LUNA</th><th>Completes (UTC)</th></tr></thead><tbody>' +
       f.undelegations.slice().sort((a, b) => b.amount - a.amount).slice(0, 15).map((u) => "<tr><td class=\"muted\">" + F.utc(u.t) + "</td><td>" + vlink(u.val) + '</td><td class="n">' + lunaAmt(u.amount) + '</td><td class="muted">' + F.utc(u.completes) + "</td></tr>").join("") + "</tbody></table></div>" + '<div class="muted small">Largest 15 in the last 7 days.</div>' : '<div class="empty small">None found.</div>');
-    el.innerHTML = kpis + unbondingCard(false) + '<div class="grid-2 flows-grid">' + sank + nets + '</div><div class="grid-2">' + feed + unfeed + "</div>";
+    el.innerHTML = kpis + unbondingCard(false) + '<div class="grid-2 flows-grid">' + sank + nets + "</div>" + feed + unfeed;
     const tw = $("#reWindow");
     if (tw) tw.addEventListener("click", (e) => { const b = e.target.closest("[data-rew]"); if (!b) return; X.reWindow = b.dataset.rew; renderFlows(); });
   }
