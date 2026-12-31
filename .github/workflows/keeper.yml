@@ -1,0 +1,31 @@
+name: Hourly keeper
+# GitHub often skips hourly cron runs on small repos. This job triggers the
+# data update every hour itself, then restarts itself, so updates stay hourly.
+# The 6-hourly schedule only restarts the loop if it ever stops.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 */6 * * *"
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: hourly-keeper
+  cancel-in-progress: true
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Trigger the update every hour for 5 hours
+        run: |
+          for i in 1 2 3 4 5; do
+            gh workflow run snapshot.yml -R "$REPO" || echo "dispatch failed, will retry next hour"
+            sleep 3540
+          done
+      - name: Restart the keeper
+        if: always()
+        run: gh workflow run keeper.yml -R "$REPO"
